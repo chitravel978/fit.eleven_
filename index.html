@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="fit.eleven — Premium jerseys, sneakers, and leather jackets. Own Your Fit." />
+  <title>fit.eleven | Own Your Fit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" data-nav="home" aria-label="fit.eleven home">
+        <span class="logo-mark">fit.</span><span class="logo-eleven">eleven</span>
+      </a>
+      <nav class="nav-main" aria-label="Primary">
+        <button type="button" class="nav-link" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="shop">Shop</button>
+        <button type="button" class="nav-link" data-nav="tracking">Track Order</button>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn cart-trigger" data-nav="cart" aria-label="Shopping cart">
+          <span class="cart-icon" aria-hidden="true"></span>
+          <span class="cart-count" id="header-cart-count">0</span>
+        </button>
+        <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" id="menu-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ========== HOME ========== -->
+    <section class="page page--home" id="page-home" data-page="home">
+      <div class="hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-content fade-in-up">
+          <p class="eyebrow">Est. Premium Street</p>
+          <h1 class="hero-title">Own Your <span class="gold">Fit</span></h1>
+          <p class="hero-sub">Jerseys that perform. Sneakers that turn heads. Leather that lasts.</p>
+          <div class="hero-cta">
+            <button type="button" class="btn btn--primary" data-nav="shop">Shop Collection</button>
+            <button type="button" class="btn btn--ghost" data-scroll="#featured-categories">Explore Categories</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container section" id="featured-categories">
+        <h2 class="section-title">Shop by Category</h2>
+        <p class="section-lead">Curated drops across sport and street.</p>
+        <div class="category-grid">
+          <article class="category-card" data-filter="Jerseys">
+            <div class="category-card__media" style="--cat-img: url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800&q=80');"></div>
+            <div class="category-card__body">
+              <h3>Jerseys</h3>
+              <p>Sports &amp; streetwear</p>
+              <button type="button" class="link-arrow" data-nav="shop" data-category="Jerseys">Browse</button>
+            </div>
+          </article>
+          <article class="category-card" data-filter="Shoes">
+            <div class="category-card__media" style="--cat-img: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80');"></div>
+            <div class="category-card__body">
+              <h3>Shoes</h3>
+              <p>Sneakers &amp; casual</p>
+              <button type="button" class="link-arrow" data-nav="shop" data-category="Shoes">Browse</button>
+            </div>
+          </article>
+          <article class="category-card" data-filter="Jackets">
+            <div class="category-card__media" style="--cat-img: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80');"></div>
+            <div class="category-card__body">
+              <h3>Leather Jackets</h3>
+              <p>Premium fashion</p>
+              <button type="button" class="link-arrow" data-nav="shop" data-category="Jackets">Browse</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="container section section--trending">
+        <div class="section-head">
+          <h2 class="section-title">Trending Now</h2>
+          <button type="button" class="btn btn--text" data-nav="shop">View all</button>
+        </div>
+        <div class="product-row" id="trending-products" aria-live="polite">
+          <!-- Filled by script.js -->
+        </div>
+      </div>
+
+      <div class="cta-banner">
+        <div class="container cta-banner__inner">
+          <h2>Join the eleven.</h2>
+          <p>Early access to drops and members-only pricing.</p>
+          <button type="button" class="btn btn--primary" data-nav="shop">Start Shopping</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SHOP (PRODUCT LISTING) ========== -->
+    <section class="page page--shop hidden" id="page-shop" data-page="shop" hidden>
+      <div class="container section page-intro">
+        <h1 class="page-title">Shop</h1>
+        <p class="page-desc">Filter by category and add pieces to your cart.</p>
+        <div class="filter-bar" role="group" aria-label="Category filters">
+          <button type="button" class="chip chip--active" data-cat="all">All</button>
+          <button type="button" class="chip" data-cat="Jerseys">Jerseys</button>
+          <button type="button" class="chip" data-cat="Shoes">Shoes</button>
+          <button type="button" class="chip" data-cat="Jackets">Jackets</button>
+        </div>
+      </div>
+      <div class="container">
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ========== PRODUCT DETAIL ========== -->
+    <section class="page page--detail hidden" id="page-detail" data-page="detail" hidden>
+      <div class="container product-detail" id="product-detail-root">
+        <!-- Filled by script.js -->
+      </div>
+    </section>
+
+    <!-- ========== CART ========== -->
+    <section class="page page--cart hidden" id="page-cart" data-page="cart" hidden>
+      <div class="container section">
+        <h1 class="page-title">Your Cart</h1>
+        <div class="cart-layout">
+          <div class="cart-items-wrap">
+            <ul class="cart-items" id="cart-items-list" aria-live="polite"></ul>
+            <p class="cart-empty" id="cart-empty-msg">Your cart is empty. <button type="button" class="btn btn--text" data-nav="shop">Continue shopping</button></p>
+          </div>
+          <aside class="cart-summary" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" class="summary-title">Order Summary</h2>
+
+            <div class="coupon-box">
+              <label for="coupon-input" class="label">Coupon code</label>
+              <div class="coupon-row">
+                <input type="text" id="coupon-input" class="input" placeholder="SAVE10 or FLAT200" autocomplete="off" />
+                <button type="button" class="btn btn--secondary" id="apply-coupon">Apply</button>
+              </div>
+              <p class="coupon-hint" id="coupon-message" role="status"></p>
+            </div>
+
+            <dl class="bill-lines" id="bill-lines">
+              <div class="bill-line"><dt>Subtotal</dt><dd id="bill-subtotal">₹0</dd></div>
+              <div class="bill-line bill-line--discount"><dt>Discount</dt><dd id="bill-discount">−₹0</dd></div>
+              <div class="bill-line"><dt>GST (12%)</dt><dd id="bill-gst">₹0</dd></div>
+              <div class="bill-line bill-line--total"><dt>Final Total</dt><dd id="bill-total">₹0</dd></div>
+            </dl>
+
+            <button type="button" class="btn btn--primary btn--block" id="pay-now-btn" disabled>Pay Now</button>
+            <p class="fine-print">Secure checkout UI — connect your payment gateway when ready.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== ORDER TRACKING ========== -->
+    <section class="page page--tracking hidden" id="page-tracking" data-page="tracking" hidden>
+      <div class="container section">
+        <h1 class="page-title">Track Order</h1>
+        <p class="page-desc">Demo timeline — replace with live API data later.</p>
+
+        <div class="tracking-card">
+          <div class="tracking-meta">
+            <span>Order <strong id="track-order-id">#FE-28491</strong></span>
+            <span class="badge">In transit</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Order progress">
+            <div class="progress-track__fill" id="order-progress-fill" style="width: 60%;"></div>
+          </div>
+          <ol class="timeline" id="order-timeline">
+            <li class="timeline__step timeline__step--done">
+              <span class="timeline__dot"></span>
+              <div>
+                <strong>Order Placed</strong>
+                <time datetime="2026-03-27">Mar 27, 2026</time>
+              </div>
+            </li>
+            <li class="timeline__step timeline__step--done">
+              <span class="timeline__dot"></span>
+              <div>
+                <strong>Packed</strong>
+                <time datetime="2026-03-28">Mar 28, 2026</time>
+              </div>
+            </li>
+            <li class="timeline__step timeline__step--current">
+              <span class="timeline__dot"></span>
+              <div>
+                <strong>Shipped</strong>
+                <time>Expected Mar 29</time>
+              </div>
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot"></span>
+              <div>
+                <strong>Out for Delivery</strong>
+                <time>Pending</time>
+              </div>
+            </li>
+            <li class="timeline__step">
+              <span class="timeline__dot"></span>
+              <div>
+                <strong>Delivered</strong>
+                <time>Pending</time>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo-mark">fit.</span><span class="logo-eleven">eleven</span>
+        <p>Premium jerseys, footwear &amp; leather — built for those who own their fit.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" data-nav="shop">Shop</button>
+        <button type="button" data-nav="tracking">Track Order</button>
+        <button type="button" data-nav="cart">Cart</button>
+      </div>
+      <p class="footer-copy">&copy; 2026 fit.eleven. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Payment success modal -->
+  <div class="modal-overlay hidden" id="payment-modal" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title" hidden>
+    <div class="modal">
+      <div class="modal__icon" aria-hidden="true">✓</div>
+      <h2 id="payment-modal-title" class="modal__title">Payment Successful</h2>
+      <p class="modal__text">Thank you for shopping with fit.eleven. Your order is confirmed.</p>
+      <p class="modal__amount" id="modal-paid-amount"></p>
+      <button type="button" class="btn btn--primary" id="modal-close">Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
